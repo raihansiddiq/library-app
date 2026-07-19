@@ -1,0 +1,109 @@
+{{ define "book_create" }}
+
+
+<div class="card">
+
+<div class="card-body">
+
+
+<h3>
+Tambah Buku
+</h3>
+
+
+
+<form method="POST"
+action="/books">
+
+
+
+<label>
+Kategori
+</label>
+
+<select 
+name="category_id"
+class="form-control mb-3">
+
+
+{{range .categories}}
+
+<option value="{{.ID}}">
+
+{{.Name}}
+
+</option>
+
+
+{{end}}
+
+
+</select>
+
+
+
+<input
+class="form-control mb-3"
+name="isbn"
+placeholder="ISBN">
+
+
+
+<input
+class="form-control mb-3"
+name="title"
+placeholder="Judul Buku">
+
+
+
+<input
+class="form-control mb-3"
+name="author"
+placeholder="Penulis">
+
+
+
+<input
+class="form-control mb-3"
+name="publisher"
+placeholder="Penerbit">
+
+
+
+<input
+class="form-control mb-3"
+name="year_publish"
+placeholder="Tahun Terbit">
+
+
+
+<input
+class="form-control mb-3"
+name="stock"
+placeholder="Stok">
+
+
+
+<textarea
+class="form-control mb-3"
+name="description"
+placeholder="Deskripsi"></textarea>
+
+
+
+<button class="btn btn-primary">
+
+Simpan
+
+</button>
+
+
+</form>
+
+
+</div>
+
+</div>
+
+
+{{end}}

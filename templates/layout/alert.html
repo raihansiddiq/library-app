@@ -1,0 +1,31 @@
+{{ define "alert.html" }}
+
+
+{{ if .flash }}
+
+
+<div class="alert alert-{{ .flashType }} alert-dismissible fade show"
+role="alert">
+
+
+<i class="bi bi-info-circle"></i>
+
+{{ .flash }}
+
+
+
+<button 
+type="button"
+class="btn-close"
+data-bs-dismiss="alert">
+</button>
+
+
+</div>
+
+
+{{ end }}
+
+
+
+{{ end }}

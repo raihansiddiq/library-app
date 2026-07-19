@@ -1,0 +1,127 @@
+{{ define "book_edit" }}
+
+
+<div class="card">
+
+<div class="card-body">
+
+
+<h3>
+Edit Buku
+</h3>
+
+
+<form method="POST"
+action="/books/{{.book.ID}}/update">
+
+
+
+
+<label>Kategori</label>
+
+
+<select
+name="category_id"
+class="form-control mb-3">
+
+
+{{range .categories}}
+
+
+<option 
+value="{{.ID}}"
+{{if eq .ID $.book.CategoryID}}
+selected
+{{end}}
+>
+
+{{.Name}}
+
+</option>
+
+
+{{end}}
+
+
+</select>
+
+
+
+
+<input
+class="form-control mb-3"
+name="isbn"
+value="{{.book.ISBN}}">
+
+
+
+<input
+class="form-control mb-3"
+name="title"
+value="{{.book.Title}}">
+
+
+
+<input
+class="form-control mb-3"
+name="author"
+value="{{.book.Author}}">
+
+
+
+<input
+class="form-control mb-3"
+name="publisher"
+value="{{.book.Publisher}}">
+
+
+
+<input
+class="form-control mb-3"
+name="year_publish"
+value="{{.book.YearPublish}}">
+
+
+
+<input
+class="form-control mb-3"
+name="stock"
+value="{{.book.Stock}}">
+
+
+
+<textarea
+class="form-control mb-3"
+name="description">
+
+{{.book.Description}}
+
+</textarea>
+
+
+
+<button class="btn btn-primary">
+
+Update
+
+</button>
+
+
+<a href="/books"
+class="btn btn-secondary">
+
+Kembali
+
+</a>
+
+
+
+</form>
+
+
+</div>
+
+</div>
+
+
+{{end}}

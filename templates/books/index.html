@@ -1,0 +1,156 @@
+{{ define "book_content" }}
+
+
+<div class="d-flex justify-content-between mb-4">
+
+
+<h3>
+Data Buku
+</h3>
+
+
+<a href="/books/create"
+class="btn btn-primary">
+
+<i class="bi bi-plus"></i>
+
+Tambah Buku
+
+</a>
+
+
+</div>
+
+
+
+<table class="table table-bordered bg-white">
+
+
+<thead>
+
+<tr>
+
+<th>No</th>
+
+<th>Judul</th>
+
+<th>Kategori</th>
+
+<th>Penulis</th>
+
+<th>Stok</th>
+
+<th>Aksi</th>
+
+</tr>
+
+</thead>
+
+
+
+<tbody>
+
+
+{{ range $i, $book := .books }}
+
+
+<tr>
+
+
+<td>
+{{add $i 1}}
+</td>
+
+
+
+<td>
+{{$book.Title}}
+</td>
+
+
+
+<td>
+{{$book.Category.Name}}
+</td>
+
+
+
+<td>
+{{$book.Author}}
+</td>
+
+
+
+<td>
+{{$book.Stock}}
+</td>
+
+
+
+<td>
+
+
+<a href="/books/{{$book.ID}}/edit"
+class="btn btn-warning btn-sm">
+
+
+<i class="bi bi-pencil"></i>
+
+
+</a>
+
+
+
+<form 
+action="/books/{{$book.ID}}/delete"
+method="POST"
+style="display:inline">
+
+
+<button 
+class="btn btn-danger btn-sm"
+onclick="return confirm('Hapus buku ini?')">
+
+
+<i class="bi bi-trash"></i>
+
+
+</button>
+
+
+</form>
+
+
+
+</td>
+
+
+</tr>
+
+
+{{ else }}
+
+
+<tr>
+
+<td colspan="6"
+class="text-center">
+
+Belum ada buku
+
+</td>
+
+</tr>
+
+
+{{ end }}
+
+
+
+</tbody>
+
+
+</table>
+
+
+{{ end }}
